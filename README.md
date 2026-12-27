@@ -1,63 +1,90 @@
-# ⛏️ Extract Metadata
+<div align="center">
 
-Ferramenta para extrair metadados de arquivos a partir de um escopo específico. O script faz a varredura do site para encontrar tipos de arquivos indexados na pággina que o usuário deseja e extrai todos os metadados desses arquivos encontrados.
+# 🔎 Extract Metadata
 
+**Automated OSINT Bash script for discovering public documents on a target domain and extracting their embedded metadata.**
 
-![image](https://github.com/user-attachments/assets/5b271f6d-e988-4a52-bbf3-92736fa8dfb5)
+[![Language: Bash](https://img.shields.io/badge/Language-Bash-121011?style=for-the-badge&logo=gnu-bash&logoColor=white)](https://www.gnu.org/software/bash/)
+[![Platform: Debian / Ubuntu](https://img.shields.io/badge/Platform-Debian%20%2F%20Ubuntu-A81D33?style=for-the-badge&logo=debian&logoColor=white)](https://www.debian.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)](LICENSE)
 
+[Overview](#-overview) • [Features](#-features) • [Prerequisites](#-prerequisites) • [Usage](#-usage) • [License](#-license)
+
+</div>
 
 ---
 
-## ✔️ Requisitos
+> [!IMPORTANT]
+> **Educational & Authorized OSINT Only:** This script is designed for defensive auditing, footprinting awareness, and authorized security assessments. Always respect target scope and search engine terms of service.
 
-- Não é necessário nenhum requisito específico, somente uma máquina Linux.
+---
 
-## 🔬 Como usar
+## 📖 Overview
 
-1. Clone esse repositório usando a ferramenta do [git](https://git-scm.com/) ou baixe o repositório em ZIP clicando em `<> Code`
+**Extract Metadata** (`extract_metadata.sh`) automates the process of locating publicly indexed files (such as `PDF`, `DOC`, `DOCX`, `XLS`, `XLSX`, `PPT`, `PPTX`, and `RAW`) on a specified domain using search-engine dorking via `lynx`, downloading the discovered files with `wget`, and inspecting their internal metadata (authors, software versions, creation dates, and system paths).
 
-```bash
-git clone https://github.com/christopherrissardi/Extract-Metadata.git
+---
+
+## ✨ Features
+
+| Feature | Description |
+| :--- | :--- |
+| **🌐 Domain Document Discovery** | Queries `site:<domain> filetype:<ext>` via `lynx --dump` to locate indexed public files |
+| **📥 Automated Retrieval** | Extracts matching document URLs and downloads them quietly using `wget` |
+| **🧬 Metadata Inspection** | Analyzes downloaded documents to reveal embedded author, software, and timestamp metadata |
+| **📦 Auto-Dependency Check** | Ensures `lynx` and package lists are updated on Debian/Ubuntu systems |
+
+---
+
+## 📂 Project Structure
+
+```text
+extract-metadata/
+├── extract_metadata.sh    # Main OSINT document discovery and metadata extraction script
+├── LICENSE                # MIT License
+└── README.md              # Project documentation
 ```
 
-2. Entre na pasta do repositório clonado (Extract-Metadata)
+---
 
+## 🛠️ Prerequisites
+
+- **Debian / Ubuntu / Kali Linux** (`apt` package manager)
+- **lynx** (installed automatically by the script if missing)
+- **wget** & **exiftool** (recommended for full metadata parsing)
+- Active internet connection
+
+---
+
+## 🚀 Usage
+
+### 1. Clone the repository
 ```bash
-cd Extract-Metadata
+git clone https://github.com/christopherrissardi/extract-metadata.git
+cd extract-metadata
 ```
 
-3. De permissão de execução ao script.
-
+### 2. Grant execution permission
 ```bash
-sudo chmod +x ./extract_metadata.sh
+chmod +x extract_metadata.sh
 ```
 
-4. Execute a ferramenta passando os parâmetros corretos
-
+### 3. Run with target domain and file extension
 ```bash
-./extract_metadata.sh URL DO SITE + TIPO DE ARQUIVO
+./extract_metadata.sh example.com pdf
 ```
 
-Exemplo: 
+> [!TIP]
+> Running `./extract_metadata.sh` without arguments displays the built-in banner, supported file formats, and usage instructions.
 
-```bash
-./extract_metadata.sh www.nasa.gov pdf
-```
+---
 
-OBS: A ferramenta suporta vários tipos de arquivos como `PDF`, `DOC`, `DOCX`, `RAW`, `XLS`, `XLSX`, `PPT`, `PPRTX` e outros. Use o qual desejar.
+## 📄 License
 
+This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
 
-5. Aguarde o fim da varredura e terá os metadados dos arquivos extraídos.
+<div align="center">
 
+Made with ☕ by [**Christopher Rissardi**](https://github.com/christopherrissardi)
 
-
-### Observação.
-
-1. Vale ressaltar que a ferramenta não é considerada anti-ético pelo fato de que os arquivos extraídos estão todos indexados na URL, ou seja, são todos dados públicos do site.
-2. Ainda que a ferramenta não apresente risco nenhum a alguma entidade ou organização, qualquer uso indevido da ferramenta é de total responsabilidade do usuário.
-3. Ao executar o script, será instalado (CASO O USUÁRIO NÃO TENHA) o navegador via linha de comando [Lynx](https://lynx.invisible-island.net/). Se a ferramenta for usada de forma constante ou excessiva, eventualmente o Google pedirá para confirmar o reCAPTCHA devido o motor de busca reconhecer como "Padrões suspeitos". Infelizmente como o navegador é totalmente via linha de comando, não é possível fazer essa confirmação de forma manual. Caso isso ocorra, sugiro que pause as requisições e tente novamente depois de alguns minutos e se for necessário reinicie a sua máquina/VM.
-
-
-## 👁️‍🗨️ Observações finais
-
-Caso queira criar um script próprio, fique a vontade para modificar e criar. Obrigado.
+</div>
